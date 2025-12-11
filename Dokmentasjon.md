@@ -21,7 +21,7 @@ Jobbet mer med CSS. Forsøkte å få ting til å se mer moderne ut. Endret fonte
 
 Dag 6
 
-Startet på JavaScript. Jeg kunne ingenting, så brukte mye tid på å forstå hvordan audio-player funker. Fikk play/pause til å virke.
+Startet på JavaScript. Jeg kunne litte, så brukte mye tid på å forstå hvordan audio-player funker. Fikk play/pause til å virke.
 
 Dag 7
 
@@ -37,7 +37,7 @@ Oppdaterte hele CSS-en igjen. Prøvde å få mer “moderne” stil. Glass, blur
 
 Dag 10
 
-Jobbet med GitHub. Satt opp repository og README. Lærte hvordan “commit → push” funker.
+Jobbet med GitHub. Satt opp repository og README.
 
 Dag 11
 
