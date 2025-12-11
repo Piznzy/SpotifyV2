@@ -1,22 +1,170 @@
 <!DOCTYPE html>
-<html lang="no">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Login Demo</title>
+    <meta charset="UTF-8">
+    <title>Mini Spotify</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Font Awesome for ikoner -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
 </head>
 <body>
-  <h1>Registrer ny bruker</h1>
-  <form action="/register" method="POST">
-    <input type="text" name="username" placeholder="Brukernavn" required><br>
-    <input type="password" name="password" placeholder="Passord" required><br>
-    <button type="submit">Registrer</button>
-  </form>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <nav class="menu">
+            <ul>
+                <li>
+                    <a href="index.html">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="library.html">
+                        <i class="fa-solid fa-book"></i>
+                        <span>Library</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="favorites.html">
+                        <i class="fa-solid fa-heart"></i>
+                        <span>Favorites</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="playlists.html">
+                        <i class="fa-solid fa-music"></i>
+                        <span>Playlists</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="settings.html">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
 
-  <h1>Logg inn</h1>
-  <form action="/login" method="POST">
-    <input type="text" name="username" placeholder="Brukernavn" required><br>
-    <input type="password" name="password" placeholder="Passord" required><br>
-    <button type="submit">Logg inn</button>
-  </form>
+    <!-- Main content -->
+    <main class="main-content">
+        <!-- Header med søk -->
+        <header>
+            <input type="text" id="search" placeholder="Search songs...">
+        </header>
+
+        <!-- Seksjon: Populært nå -->
+        <section class="song-section">
+            <h2>Populært nå</h2>
+            <div class="song-row">
+                <div class="song" data-title="DRAKE - WHAT DID I MISS">
+                    <img src="{{ url_for('static', filename='whatDidimiss.jpg') }}" alt="What Did I Miss">
+                    <audio>
+                        <source src="{{ url_for('static', filename='Drake1.mp3') }}" type="audio/mpeg">
+                    </audio>
+                    <div class="song-info">
+                        <div class="song-title">DRAKE - WHAT DID I MISS</div>
+                        <div class="song-artist" onclick="window.location.href='artist.html'">Drake</div>
+                        <div class="song-actions">
+                            <i class="fa-regular fa-heart"></i>
+                            <i class="fa-solid fa-share-nodes"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="song" data-title="Drake - Passionfruit">
+                    <img src="{{ url_for('static', filename='poster2.jpg') }}" alt="Passionfruit">
+                    <audio>
+                        <source src="{{ url_for('static', filename='Passionfruit.mp3') }}" type="audio/mpeg">
+                    </audio>
+                    <div class="song-info">
+                        <div class="song-title">Passionfruit</div>
+                        <div class="song-artist" onclick="window.location.href='artist.html'">Drake</div>
+                        <div class="song-actions">
+                            <i class="fa-regular fa-heart"></i>
+                            <i class="fa-solid fa-share-nodes"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="song" data-title="PartyNextDoor - Example">
+                    <img src="{{ url_for('static', filename='poster.jpg') }}" alt="PartyNextDoor">
+                    <audio>
+                        <source src="{{ url_for('static', filename='partynextdoor.mp3') }}" type="audio/mpeg">
+                    </audio>
+                    <div class="song-info">
+                        <div class="song-title">PartyNextDoor</div>
+                        <div class="song-artist" onclick="window.location.href='artist.html'">PartyNextDoor</div>
+                        <div class="song-actions">
+                            <i class="fa-regular fa-heart"></i>
+                            <i class="fa-solid fa-share-nodes"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nye sanger 4-6 -->
+                <div class="song" data-title="Lil Tjay - Zoo York (feat. Fivio Foreign & Pop Smoke)">
+                    <img src="{{ url_for('static', filename='LilTjay.jpg') }}" alt="Zoo York">
+                    <audio>
+                        <source src="{{ url_for('static', filename='liltjay.mp3') }}" type="audio/mpeg">
+                    </audio>
+                    <div class="song-info">
+                        <div class="song-title">Zoo York</div>
+                        <div class="song-artist" onclick="window.location.href='artist.html'">Lil Tjay</div>
+                        <div class="song-actions">
+                            <i class="fa-regular fa-heart"></i>
+                            <i class="fa-solid fa-share-nodes"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="song" data-title="Pop Smoke - War (feat Lil Tjay)">
+                    <img src="{{ url_for('static', filename='war.jpg') }}" alt="War">
+                    <audio>
+                        <source src="{{ url_for('static', filename='popsmoke.mp3') }}" type="audio/mpeg">
+                    </audio>
+                    <div class="song-info">
+                        <div class="song-title">War</div>
+                        <div class="song-artist" onclick="window.location.href='artist.html'">Pop Smoke</div>
+                        <div class="song-actions">
+                            <i class="fa-regular fa-heart"></i>
+                            <i class="fa-solid fa-share-nodes"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="song" data-title="Kanye West - All Day Live">
+                    <img src="{{ url_for('static', filename='allday.jpg') }}" alt="All Day Live">
+                    <audio>
+                        <source src="{{ url_for('static', filename='KanyWest.mp3') }}" type="audio/mpeg">
+                    </audio>
+                    <div class="song-info">
+                        <div class="song-title">All Day Live</div>
+                        <div class="song-artist" onclick="window.location.href='artist.html'">Kanye West</div>
+                        <div class="song-actions">
+                            <i class="fa-regular fa-heart"></i>
+                            <i class="fa-solid fa-share-nodes"></i>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Now Playing Bar -->
+    <footer class="now-playing-bar">
+        <div class="now-playing-info">
+            <img id="now-playing-cover" src="{{ url_for('static', filename='whatDidimiss.jpg') }}" alt="Cover">
+            <div id="now-playing-title">Select a song</div>
+        </div>
+        <div class="controls">
+            <button id="prev"><i class="fa-solid fa-backward"></i></button>
+            <button id="play-pause"><i class="fa-solid fa-play"></i></button>
+            <button id="next"><i class="fa-solid fa-forward"></i></button>
+        </div>
+        <input type="range" id="progress" min="0" max="100" value="0">
+    </footer>
 </body>
 </html>
