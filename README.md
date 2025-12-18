@@ -39,9 +39,6 @@ app.py
 README.md
 /docs
    arbeidslogg.md
-   teknisk_dokumentasjon.md
-   database.md
-
 
 🚀 Hvordan starte prosjektet på Raspberry Pi
 Åpne terminal

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini Spotify • Favorites</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- JS -->
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar">
+    <nav class="menu">
+        <ul>
+            <li>
+                <a href="{{ url_for('index') }}">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('library') }}">
+                    <i class="fa-solid fa-book"></i>
+                    <span>Library</span>
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('favorites') }}" style="color:#1db954;">
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Favorites</span>
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('playlists') }}">
+                    <i class="fa-solid fa-music"></i>
+                    <span>Playlists</span>
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('settings') }}">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</aside>
+
+<!-- Main Content -->
+<main class="main-content">
+
+    <header>
+        <h2>My Favorites</h2>
+    </header>
+
+    <!-- Favorites Songs Grid -->
+    <section class="song-section">
+        <div class="song-row" data-type="favorites">
+            <!-- JS will populate favorite songs here -->
+        </div>
+    </section>
+
+</main>
+
+<!-- Now Playing Bar -->
+<footer class="now-playing-bar">
+    <div class="now-playing-info">
+        <img id="now-playing-cover" src="{{ url_for('static', filename='whatDidimiss.jpg') }}" alt="Cover">
+        <div id="now-playing-title">Select a song</div>
+    </div>
+
+    <div class="controls">
+        <button id="prev"><i class="fa-solid fa-backward"></i></button>
+        <button id="play-pause"><i class="fa-solid fa-play"></i></button>
+        <button id="next"><i class="fa-solid fa-forward"></i></button>
+    </div>
+
+    <input type="range" id="progress" min="0" max="100" value="0">
+</footer>
+
+</body>
+</html>
